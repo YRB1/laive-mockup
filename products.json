@@ -1,0 +1,50 @@
+[
+  {
+    "id": "womens-fitted-tee",
+    "name": "Women's Fitted Tee",
+    "colour": "Charcoal",
+    "colour_hex": "#3a3d42",
+    "price": 35,
+    "category": "T-shirts",
+    "badge": "Drop 01",
+    "sizes": "XS, S, M, L, XL",
+    "low_stock": "",
+    "images": "assets/img/products/womens-fitted-tee-1.jpg,assets/img/products/womens-fitted-tee-2.jpg",
+    "description": "A close, fitted tee in soft charcoal with the women's mark on the chest: the hand, the light and her beneath it.",
+    "details": "Fitted cut | Women's mark printed on the chest | Soft cotton jersey | Machine wash cold, inside out",
+    "stripe_link": "",
+    "active": "yes"
+  },
+  {
+    "id": "mens-back-print-tee",
+    "name": "Men's Back Print Tee",
+    "colour": "White",
+    "colour_hex": "#f4f1ea",
+    "price": 40,
+    "category": "T-shirts",
+    "badge": "Drop 01",
+    "sizes": "S, M, L, XL, XXL",
+    "low_stock": "",
+    "images": "assets/img/products/mens-back-print-tee-1.jpg,assets/img/products/mens-back-print-tee-2.jpg",
+    "description": "A relaxed white tee with the men's mark across the back: the hand, the light and him beneath it.",
+    "details": "Relaxed fit | Men's mark printed on the back | Soft cotton jersey | Machine wash cold, inside out",
+    "stripe_link": "",
+    "active": "yes"
+  },
+  {
+    "id": "graffiti-joggers",
+    "name": "Graffiti Joggers",
+    "colour": "Navy / Pink",
+    "colour_hex": "#2f3a55",
+    "price": 75,
+    "category": "Bottoms",
+    "badge": "Drop 01",
+    "sizes": "S, M, L, XL",
+    "low_stock": "",
+    "images": "assets/img/products/graffiti-joggers-1.jpg,assets/img/products/graffiti-joggers-2.jpg",
+    "description": "Navy joggers with hand-sprayed pink graffiti down both legs. Wear them with the back print tee for the full Drop 01 look.",
+    "details": "Relaxed straight leg | Hand-finished pink graffiti print | Elasticated waist with drawcord | Machine wash cold, inside out",
+    "stripe_link": "",
+    "active": "yes"
+  }
+]
