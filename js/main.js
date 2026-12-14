@@ -55,7 +55,10 @@
   }
   function load() {
     var url = C.productsCsvUrl;
-    var sheet = url ? fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(parseCSV) : Promise.reject(0);
+    var sheet = url ? Promise.race([
+      fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(parseCSV),
+      new Promise(function (_, no) { setTimeout(no, 3000); })   /* sheet slow? fall back to products.json */
+    ]) : Promise.reject(0);
     return sheet.catch(function () { return fetch('products.json').then(function (r) { return r.json(); }); })
       .then(function (rows) { return rows.map(normalise).filter(function (p) { return p.active && p.imgs.length; }); })
       .catch(function () { return []; });
