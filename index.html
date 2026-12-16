@@ -36,12 +36,13 @@
 <main>
   <!-- Hero: always playing, always muted -->
   <section class="hero" aria-label="Drop 01">
+    <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__media" data-hero-media>
-      <img class="hero__poster v-d" src="assets/img/hero-poster.jpg" alt="">
-      <img class="hero__poster v-m" src="assets/img/hero-poster-m.jpg" alt="">
+      <img class="hero__poster" src="assets/img/hero-poster-m.jpg" alt="">
     </div>
     <div class="hero__bar" aria-hidden="true"><i></i></div>
     <a class="hero__cue" href="#after-hero" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+    <p class="hero__tag label" aria-hidden="true"><span>Drop 01</span><span>Campaign film</span></p>
     <div class="wrap hero__in">
       <div class="hero__copy">
         <p class="label hero__kick" style="margin:0">Drop 01 — Out now</p>
@@ -61,10 +62,15 @@
     <div><svg class="icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</div>
   </div>
 
+  <div class="marquee" aria-hidden="true"><div class="marquee__track">
+    <span>Everything under the light</span><i></i><span>Drop 01 out now</span><i></i><span>Made in Coventry</span><i></i>
+    <span>Everything under the light</span><i></i><span>Drop 01 out now</span><i></i><span>Made in Coventry</span><i></i>
+  </div></div>
+
   <!-- Drop 01 -->
   <section class="wrap sec drop-sec" data-slider>
     <div class="sec-head"><div><p class="label muted" style="margin:0 0 10px">Out now · 3 pieces</p><h2 class="display h2">Drop 01</h2></div>
-      <div style="display:flex;gap:16px;align-items:center"><a class="link label" href="shop.html">Shop the drop</a><div class="arrows"><button data-prev aria-label="Previous"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-next aria-label="Next"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+      <div class="sec-head__side"><a class="link label" href="shop.html">Shop the drop</a><div class="arrows"><button data-prev aria-label="Previous"><svg class="icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-next aria-label="Next"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
     <div class="slider drop3" data-new></div>
     <div class="progress"><i></i></div>
   </section>
@@ -72,17 +78,17 @@
   <!-- His + hers -->
   <section class="wrap sec">
     <div class="split">
-      <a class="tile" href="product.html?p=womens-fitted-tee"><img src="assets/img/products/womens-fitted-tee-1.jpg" alt="Women's Fitted Tee in charcoal, worn by the river" loading="lazy" style="object-position:50% 35%">
+      <a class="tile" href="product.html?p=womens-fitted-tee"><img src="assets/img/products/womens-fitted-tee-2.jpg" alt="Close-up of the women's mark on the charcoal Fitted Tee" loading="lazy">
         <div class="tile__txt"><div><p class="label" style="margin:0 0 6px">Hers · Drop 01</p><h3 class="display h3">The Women's<br>Fitted Tee</h3></div><span class="btn">Shop — £35</span></div></a>
-      <a class="tile" href="product.html?p=mens-back-print-tee"><img src="assets/img/products/mens-back-print-tee-1.jpg" alt="Men's Back Print Tee worn on the beach at dusk" loading="lazy">
+      <a class="tile" href="product.html?p=mens-back-print-tee"><img src="assets/img/products/mens-back-print-tee-2.jpg" alt="Close-up of the men's mark on the back of the white tee" loading="lazy">
         <div class="tile__txt"><div><p class="label" style="margin:0 0 6px">His · Drop 01</p><h3 class="display h3">The Men's<br>Back Print Tee</h3></div><span class="btn">Shop — £40</span></div></a>
     </div>
   </section>
 
   <!-- The marks -->
   <section class="wrap sec marks-sec">
-    <div class="sec-head"><div><p class="label muted" style="margin:0 0 10px">The marks</p><h2 class="display h2">Under the light</h2></div></div>
     <div class="marks">
+      <div class="marks__intro"><p class="label muted" style="margin:0">The marks</p><h2 class="display h2">Under<br>the light</h2><p>A hand casting light over the one who wears it. One mark for him, one for her, on every top in the drop.</p><a class="link label" href="shop.html?c=T-shirts">Shop the tees</a></div>
       <a class="mark" href="product.html?p=mens-back-print-tee"><img src="assets/img/logo/mark-men.svg" alt="Laivestyle men's mark: a hand casting light over a man"><span class="label">His</span><b>The mark on every men's top</b></a>
       <a class="mark" href="product.html?p=womens-fitted-tee"><img src="assets/img/logo/mark-women.svg" alt="Laivestyle women's mark: a hand casting light over a woman"><span class="label">Hers</span><b>The mark on every women's top</b></a>
     </div>
@@ -119,6 +125,7 @@
 
 <div data-footer></div>
 
+<script src="js/lenis.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/main.js"></script>
 <script>

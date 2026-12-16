@@ -99,12 +99,12 @@
   }
   function overlays() {
     return '<div class="shade" data-close></div>' +
-      '<div class="mnav" id="mnav" aria-label="Menu"><div class="mnav__top"><img src="' + LOGO + 'wordmark.svg" alt="" style="height:24px"><button class="tool" data-close aria-label="Close">' + I.close + '</button></div>' +
+      '<div class="mnav" id="mnav" aria-label="Menu" data-lenis-prevent><div class="mnav__top"><img src="' + LOGO + 'wordmark.svg" alt="" style="height:24px"><button class="tool" data-close aria-label="Close">' + I.close + '</button></div>' +
       '<a class="big" href="index.html">Home</a><a class="big" href="shop.html">Shop all</a><div class="cats" data-mcats></div>' +
       '<div class="small"><a href="#delivery" data-close>Delivery</a><a href="#returns" data-close>Returns</a><a href="#contact" data-close>Contact</a>' + (C.instagram ? '<a href="' + esc(C.instagram) + '">Instagram</a>' : '') + '</div></div>' +
-      '<div class="search" id="search" role="dialog" aria-label="Search"><div class="wrap"><div class="search__bar">' + I.search +
+      '<div class="search" id="search" role="dialog" aria-label="Search" data-lenis-prevent><div class="wrap"><div class="search__bar">' + I.search +
       '<label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search Laivestyle" autocomplete="off"><button class="tool" data-close aria-label="Close search">' + I.close + '</button></div><div data-sres></div></div></div>' +
-      '<div class="modal" id="sizeguide" role="dialog" aria-label="Size guide"><div class="modal__box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 class="display h3" style="font-size:22px">Size guide</h3><button class="tool" data-close aria-label="Close">' + I.close + '</button></div>' +
+      '<div class="modal" id="sizeguide" role="dialog" aria-label="Size guide"><div class="modal__box" data-lenis-prevent><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 class="display h3" style="font-size:22px">Size guide</h3><button class="tool" data-close aria-label="Close">' + I.close + '</button></div>' +
       sizeTable() + '<p style="font-size:12px;margin:14px 0 0;color:#6b6b6b">Measurements in cm, garment laid flat.</p></div></div>';
   }
   var hSlot = $('[data-header]'); if (hSlot) hSlot.outerHTML = header();
@@ -124,6 +124,7 @@
   var shade = $('.shade');
   function open(id) {
     close(); var el = document.getElementById(id); if (!el) return;
+    if (L.lenis) L.lenis.stop();
     el.classList.add(id === 'mnav' ? 'open' : 'on');
     if (id !== 'sizeguide') shade.classList.add('on');
     document.body.classList.add('lock');
@@ -133,6 +134,7 @@
     $$('.search.on,.modal.on').forEach(function (e) { e.classList.remove('on'); });
     $$('.mnav.open').forEach(function (e) { e.classList.remove('open'); });
     shade.classList.remove('on'); document.body.classList.remove('lock');
+    if (L.lenis && !document.querySelector('.intro:not(.gone)')) L.lenis.start();
   }
   L.open = open; L.close = close;
   document.addEventListener('click', function (e) {
@@ -208,7 +210,8 @@
   var hm = $('[data-hero-media]');
   if (hm) {
     var apple = /Apple/.test(navigator.vendor || '');
-    [['v-d', 'assets/media/hero-16x9.mp4'], ['v-m', 'assets/media/hero-9x16.mp4']].forEach(function (f) {
+    /* one vertical film everywhere: full-bleed on phones, a framed panel on desktop */
+    [['v-all', 'assets/media/hero-9x16.mp4']].forEach(function (f) {
       var el;
       if (apple) { el = document.createElement('img'); el.alt = ''; }
       else { el = document.createElement('video'); el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; ['muted', 'playsinline', 'autoplay', 'loop'].forEach(function (a) { el.setAttribute(a, ''); }); el.preload = 'auto'; }
@@ -273,6 +276,54 @@
     fetch('https://formsubmit.co/ajax/' + encodeURIComponent(C.email), { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: email, _subject: 'New Laivestyle sign-up', _template: 'table' }) })
       .then(ok, function () { if (msg) msg.textContent = 'Couldn’t sign you up just now. Try again in a minute.'; btn.disabled = false; });
   });
+
+  /* ---------------- smooth scroll (Lenis, desktop wheel only; phones keep native) ---------------- */
+  if (window.Lenis && !reduce) {
+    L.lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    var raf = function (t) { L.lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    if (intro && !intro.classList.contains('gone')) {
+      L.lenis.stop();
+      new MutationObserver(function () { if (intro.classList.contains('gone')) L.lenis.start(); }).observe(intro, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+  /* smooth in-page anchors */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute('data-open')) return;
+    var id = a.getAttribute('href'); if (id.length < 2) return;
+    var t = document.querySelector(id); if (!t) return;
+    e.preventDefault();
+    if (L.lenis) L.lenis.scrollTo(t, { offset: -72 }); else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---------------- page transitions ---------------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    e.preventDefault(); document.body.classList.add('leaving');
+    setTimeout(function () { location.href = u.href; }, reduce ? 0 : 260);
+  });
+  window.addEventListener('pageshow', function () { document.body.classList.remove('leaving'); });
+
+  /* ---------------- gentle parallax ---------------- */
+  if (!reduce) {
+    var par = function () {
+      var vh = window.innerHeight;
+      $$('.tile img, .post img').forEach(function (im) {
+        var r = im.parentNode.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+        var k = (r.top + r.height / 2 - vh / 2) / vh;
+        im.style.setProperty('--py', (k * -38).toFixed(1) + 'px');
+      });
+      var hc = $('.hero__in');
+      if (hc) { var y = Math.min(window.scrollY, vh); hc.style.transform = 'translate3d(0,' + (y * 0.25).toFixed(1) + 'px,0)'; hc.style.opacity = String(Math.max(0, 1 - y / (vh * 0.75))); }
+      ticking = false;
+    };
+    var ticking = false, req = function () { if (!ticking) { ticking = true; requestAnimationFrame(par); } };
+    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); req();
+    L.parallax = req;
+  }
 
   /* ---------------- load products, then each page renders ---------------- */
   L.ready = load().then(function (cat) {
